@@ -15,6 +15,7 @@ Machine learning project code: data preparation, feature extraction, clustering 
 | Silhouette and ARI | `evaluation.py` | `07_clustering_evaluation` |
 | Benign / malignant classes | `classes.py` | `08_class_definition` |
 | Semi-supervised learning | `semi_supervised.py` | `09_semi_supervised` |
+| Labeled vs. unlabeled data, cluster evaluation | `comparison.py` | `10_labeled_vs_unlabeled` |
 
 Shared containers and checks are in `interfaces.py`; small synthetic examples are in `fixtures.py`. All modules are in `src/ml_project/`.
 
