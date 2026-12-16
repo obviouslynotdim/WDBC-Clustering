@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 import random
 
@@ -15,6 +16,21 @@ _BASE_FEATURES = (
     "concavity", "concave_points", "symmetry", "fractal_dimension",
 )
 FEATURE_NAMES = tuple(f"{stat}_{name}" for stat in ("mean", "se", "worst") for name in _BASE_FEATURES)
+
+WDBC_SHA256 = "d606af411f3e5be8a317a5a8b652b425aaf0ff38ca683d5327ffff94c3695f4a"
+"""SHA-256 of the UCI ``wdbc.data`` file all results were produced from (see data/README.md)."""
+
+
+def file_sha256(path: str | Path) -> str:
+    return sha256(Path(path).read_bytes()).hexdigest()
+
+
+def verify_wdbc(path: str | Path) -> str:
+    """Raise ``ValueError`` unless the file is the verified WDBC release; return its checksum."""
+    digest = file_sha256(path)
+    if digest != WDBC_SHA256:
+        raise ValueError(f"{path} is not the verified WDBC file (SHA-256 {digest}); see data/README.md")
+    return digest
 
 
 @dataclass(frozen=True)

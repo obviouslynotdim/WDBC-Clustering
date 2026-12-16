@@ -1,17 +1,19 @@
 """Download the public dataset once, verifying it before atomic installation."""
-from hashlib import sha256
 from pathlib import Path
 import os
+import sys
 import tempfile
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'src'))
+from ml_project.data import WDBC_SHA256, file_sha256  # noqa: E402
+
 TARGET = ROOT / 'data/raw/wdbc.data'
-EXPECTED = 'd606af411f3e5be8a317a5a8b652b425aaf0ff38ca683d5327ffff94c3695f4a'
 URL = 'https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/wdbc.data'
 
 def validate(path):
-    if sha256(path.read_bytes()).hexdigest() != EXPECTED:
+    if file_sha256(path) != WDBC_SHA256:
         raise SystemExit(f'Dataset checksum mismatch: {path}. No dataset file was replaced.')
 
 def main():

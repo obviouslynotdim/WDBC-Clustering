@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from ml_project.data import FEATURE_NAMES, load_wdbc, select_subset
+from ml_project.data import FEATURE_NAMES, WDBC_SHA256, file_sha256, load_wdbc, select_subset, verify_wdbc
 
 
 def record(sample_id="1", label="B", value="1"):
@@ -21,6 +21,14 @@ class WDBCTests(unittest.TestCase):
     def write(self, rows):
         with self.path.open("w", newline="", encoding="utf-8") as target:
             csv.writer(target).writerows(rows)
+
+    def test_checksum_verification(self):
+        self.path.write_bytes(b"abc")
+        # Published SHA-256 test vector for "abc".
+        self.assertEqual(file_sha256(self.path), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        with self.assertRaises(ValueError):
+            verify_wdbc(self.path)
+        self.assertEqual(len(WDBC_SHA256), 64)
 
     def test_load_schema_and_keep_duplicate_features(self):
         self.write([record("001", "B"), record("002", "M")])
