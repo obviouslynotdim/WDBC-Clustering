@@ -66,9 +66,12 @@ Test split (seed 0, 114 rows, 42 malignant):
 - **Early stopping on validation loss with best-weight restore works.** It
   stops after about 80–500 epochs, depending on the seed. scikit-learn's
   accuracy-based early stopping stopped on a clearly worse model on this data.
-- **The errors are the same hard cases.** All three missed malignant test
-  samples are also scored low by logistic regression. These are the
-  borderline, benign-looking tumours described in notebook 12.
+- **The errors are mostly the same hard cases.** Two of the three missed
+  malignant test samples (859983, 874858) are confidently wrong (P(malignant)
+  < 0.03), and logistic regression misses them too (0.06 and 0.32). The third
+  (862548, P = 0.42) is a near miss that logistic regression catches (0.58).
+  Two of the three (859983, 862548) are also among the malignant samples that
+  K-Means places with the benign group (notebook 12).
 - **Threshold.** A recall-oriented threshold of 0.312, chosen from
   out-of-fold training scores, recovers one missed cancer at the cost of one
   false alarm.
