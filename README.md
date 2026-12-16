@@ -20,6 +20,7 @@ Machine learning project code: data preparation, feature extraction, clustering 
 | Qualitative analysis | `qualitative.py` | `12_qualitative_analysis` |
 | Binary classification | `classification.py` | `13_binary_classification` |
 | Classification neural network | `neural_network.py` | `14_neural_network` |
+| Significance of model differences | `significance.py` | `15_significance` |
 
 Shared containers and checks are in `interfaces.py`; small synthetic examples are in `fixtures.py`. All modules are in `src/ml_project/`.
 

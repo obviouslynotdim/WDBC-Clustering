@@ -60,7 +60,8 @@ Test split (seed 0, 114 rows, 42 malignant):
   Strong L2 or class weighting helps the (16, 8) network more than more layers do.
 - **The network matches logistic regression but does not clearly beat it.**
   Their CV intervals overlap, and on the test split the difference is one
-  sample. The network's real advantage would show on non-linear boundaries
+  sample. A corrected repeated-CV test finds no significant difference
+  ([significance.md](significance.md)). The network's real advantage would show on non-linear boundaries
   (it reaches > 97% on the two-moons test data), which WDBC does not need.
 - **Early stopping on validation loss with best-weight restore works.** It
   stops after about 80–500 epochs, depending on the seed. scikit-learn's

@@ -58,4 +58,5 @@ Held-out test split (114 rows):
   spread over radius, perimeter and area.
 - With 114 test rows, one sample is 0.9 percentage points of accuracy, so the
   differences between models on the test split are within noise. The CV
-  table is the better basis for comparing them.
+  table is the better basis for comparing them. [significance.md](significance.md)
+  tests this formally: none of the differences is significant.
