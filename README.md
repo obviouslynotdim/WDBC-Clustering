@@ -18,6 +18,7 @@ Machine learning project code: data preparation, feature extraction, clustering 
 | Labeled vs. unlabeled data, cluster evaluation | `comparison.py` | `10_labeled_vs_unlabeled` |
 | Features learned from synthetic data | `synthetic.py` | `11_synthetic_features` |
 | Qualitative analysis | `qualitative.py` | `12_qualitative_analysis` |
+| Binary classification | `classification.py` | `13_binary_classification` |
 
 Shared containers and checks are in `interfaces.py`; small synthetic examples are in `fixtures.py`. All modules are in `src/ml_project/`.
 
