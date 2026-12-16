@@ -1,0 +1,13 @@
+{
+  "base": {"learning_rate": 0.001, "epochs": 500, "batch_size": 32, "l2": 0.0001,
+           "validation_fraction": 0.15, "patience": 30, "random_state": 0},
+  "candidates": {
+    "1 layer (8)": {"hidden_layers": [8]},
+    "2 layers (16, 8)": {"hidden_layers": [16, 8]},
+    "2 layers (32, 16)": {"hidden_layers": [32, 16]},
+    "3 layers (64, 32, 16)": {"hidden_layers": [64, 32, 16]},
+    "2 layers (16, 8), strong L2": {"hidden_layers": [16, 8], "l2": 0.01},
+    "2 layers (16, 8), balanced": {"hidden_layers": [16, 8], "class_weight": "balanced"}
+  },
+  "seeds_for_stability": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
