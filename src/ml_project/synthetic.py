@@ -5,7 +5,9 @@ Two kinds of synthetic data:
 * ``make_controlled`` - toy data whose informative features are known, used to
   check that an extractor finds the right signal.
 * ``ClassGaussianGenerator`` - WDBC-like data: one multivariate Gaussian per
-  class, fitted to (scaled) training data with Ledoit-Wolf shrinkage.
+  class with Ledoit-Wolf shrinkage, fitted either to the features themselves
+  or, with ``log_space=True``, to their logarithms. The log-space version
+  reproduces the right skew of the WDBC measurements and keeps them positive.
 
 Extractors (``fit_extractor``) are fitted on synthetic samples only, then
 applied unchanged to real samples ("train on synthetic, test on real").
@@ -61,26 +63,52 @@ def make_controlled(n_samples: int = 600, n_features: int = 30, n_informative: i
 
 @dataclass(frozen=True)
 class ClassGaussianGenerator:
-    """One Gaussian per class; ``priors`` are the class shares of the fit data."""
+    """One Gaussian per class; ``priors`` are the class shares of the fit data.
+
+    ``means`` and ``covariances`` describe the modelled space: the features, or
+    ``log(x + log_offset)`` when ``log_offset`` is set.
+    """
 
     classes: tuple[int, ...]
     priors: tuple[float, ...]
     means: NDArray[np.float64]
     covariances: NDArray[np.float64]
+    log_offset: NDArray[np.float64] | None = None
 
     @classmethod
-    def fit(cls, x: Any, y: Any) -> "ClassGaussianGenerator":
+    def fit(cls, x: Any, y: Any, *, log_space: bool = False,
+            log_offset_fraction: float = 0.1) -> "ClassGaussianGenerator":
+        """Fit per-class Gaussians.
+
+        Columns are standardized before Ledoit-Wolf shrinkage, so the fit does not
+        depend on the units of each feature. With ``log_space`` the features must be
+        nonnegative; each column is shifted by ``log_offset_fraction`` times its median
+        before the log. A much smaller shift pushes exact zeros (11 WDBC rows have zero
+        concavity) far into the left tail, inflates the fitted variance and produces
+        extreme samples after ``exp``. The default 0.1 was chosen on WDBC training data
+        in notebook 11.
+        """
         x, y = _xy(x, y)
         classes = tuple(int(c) for c in np.unique(y))
         if len(classes) < 2 or any((y == c).sum() < 2 for c in classes):
             raise ValueError("need at least two samples of at least two classes")
+        offset = None
+        if log_space:
+            median = np.median(x, axis=0)
+            if log_offset_fraction <= 0 or (x < 0).any() or (median <= 0).any():
+                raise ValueError("log_space needs a positive offset fraction and nonnegative features "
+                                 "with a positive median in every column")
+            offset = log_offset_fraction * median
+            x = np.log(x + offset)
+        center, scale = x.mean(axis=0), x.std(axis=0)
+        scale[scale == 0] = 1.0
         means, covs = [], []
         for c in classes:
-            estimator = LedoitWolf().fit(x[y == c])
-            means.append(estimator.location_)
-            covs.append(estimator.covariance_)
+            estimator = LedoitWolf().fit((x[y == c] - center) / scale)
+            means.append(center + scale * estimator.location_)
+            covs.append(estimator.covariance_ * np.outer(scale, scale))
         priors = tuple(float((y == c).mean()) for c in classes)
-        return cls(classes, priors, np.array(means), np.array(covs))
+        return cls(classes, priors, np.array(means), np.array(covs), offset)
 
     def sample(self, n_samples: int, seed: int, *, balanced: bool = False) -> tuple[NDArray[np.float64], NDArray[np.int64]]:
         """Draw ``n_samples`` rows; class counts follow the priors unless ``balanced``."""
@@ -95,7 +123,10 @@ class ClassGaussianGenerator:
             xs.append(rng.multivariate_normal(mean, cov, size=int(n), method="cholesky"))
             ys.append(np.full(int(n), c, dtype=np.int64))
         order = rng.permutation(n_samples)
-        return np.vstack(xs)[order], np.concatenate(ys)[order]
+        x = np.vstack(xs)[order]
+        if self.log_offset is not None:
+            x = np.exp(x) - self.log_offset
+        return x, np.concatenate(ys)[order]
 
 
 class Autoencoder:

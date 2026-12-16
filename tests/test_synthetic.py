@@ -1,6 +1,7 @@
 import unittest
 
 import numpy as np
+from scipy.stats import skew
 from sklearn.linear_model import LogisticRegression
 
 from ml_project.synthetic import Autoencoder, ClassGaussianGenerator, fit_extractor, make_controlled
@@ -34,6 +35,29 @@ class SyntheticTests(unittest.TestCase):
         _, yb = gen.sample(101, seed=1, balanced=True)
         self.assertEqual(sorted(np.bincount(yb)), [50, 51])
         np.testing.assert_array_equal(gen.sample(10, seed=3)[0], gen.sample(10, seed=3)[0])
+
+    def test_generator_does_not_depend_on_feature_units(self):
+        rng = np.random.default_rng(0)
+        x = rng.normal(size=(100, 3)) * [1, 10, 1000]
+        y = np.array([0, 1] * 50)
+        a = ClassGaussianGenerator.fit(x, y)
+        b = ClassGaussianGenerator.fit(x / [1, 10, 1000], y)
+        np.testing.assert_allclose(a.means / [1, 10, 1000], b.means)
+        np.testing.assert_allclose(a.covariances / np.outer([1, 10, 1000], [1, 10, 1000]), b.covariances)
+
+    def test_log_space_generator_keeps_skew_and_sign(self):
+        rng = np.random.default_rng(0)
+        x = rng.lognormal(0, .8, size=(600, 2))
+        x[:5, 0] = 0.0  # exact zeros, as in the WDBC concavity columns
+        y = np.array([0, 1] * 300)
+        plain = ClassGaussianGenerator.fit(x, y).sample(4000, seed=1)[0]
+        logged = ClassGaussianGenerator.fit(x, y, log_space=True).sample(4000, seed=1)[0]
+        self.assertGreater((plain < 0).mean(), .05)
+        self.assertGreater(logged.min(), -0.1 * np.median(x, axis=0).max())
+        self.assertGreater(skew(logged[:, 1]), 1.5)
+        self.assertLess(skew(plain[:, 1]), .5)
+        with self.assertRaises(ValueError):
+            ClassGaussianGenerator.fit(x - 1, y, log_space=True)
 
     def test_generator_validates_input(self):
         with self.assertRaises(ValueError):
