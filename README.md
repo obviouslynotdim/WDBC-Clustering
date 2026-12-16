@@ -22,6 +22,8 @@ Machine learning project code: data preparation, feature extraction, clustering 
 | Classification neural network | `neural_network.py` | `14_neural_network` |
 | Significance of model differences | `significance.py` | `15_significance` |
 
+For the findings across all tasks on one page, see the [results summary](docs/results_summary.md).
+
 Shared containers and checks are in `interfaces.py`; small synthetic examples are in `fixtures.py`. All modules are in `src/ml_project/`.
 
 ## Setup
