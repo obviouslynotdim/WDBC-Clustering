@@ -1,0 +1,11 @@
+{
+  "scaling": "zscore",
+  "labeled_fractions": [0.02, 0.05, 0.1, 0.2],
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "cluster_then_label_k": [2, 8],
+  "kmeans_seed": 42,
+  "label_spreading": {"n_neighbors": 7, "alpha": 0.2},
+  "self_training": {"threshold": 0.9},
+  "demo_fraction": 0.05,
+  "demo_seed": 0
+}

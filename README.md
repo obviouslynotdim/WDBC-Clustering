@@ -14,6 +14,7 @@ Machine learning project code: data preparation, feature extraction, clustering 
 | Spectral clustering | `spectral.py` | `06_spectral_clustering` |
 | Silhouette and ARI | `evaluation.py` | `07_clustering_evaluation` |
 | Benign / malignant classes | `classes.py` | `08_class_definition` |
+| Semi-supervised learning | `semi_supervised.py` | `09_semi_supervised` |
 
 Shared containers and checks are in `interfaces.py`; small synthetic examples are in `fixtures.py`. All modules are in `src/ml_project/`.
 
