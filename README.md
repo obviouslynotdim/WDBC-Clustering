@@ -16,6 +16,7 @@ Machine learning project code: data preparation, feature extraction, clustering 
 | Benign / malignant classes | `classes.py` | `08_class_definition` |
 | Semi-supervised learning | `semi_supervised.py` | `09_semi_supervised` |
 | Labeled vs. unlabeled data, cluster evaluation | `comparison.py` | `10_labeled_vs_unlabeled` |
+| Features learned from synthetic data | `synthetic.py` | `11_synthetic_features` |
 
 Shared containers and checks are in `interfaces.py`; small synthetic examples are in `fixtures.py`. All modules are in `src/ml_project/`.
 

@@ -1,0 +1,10 @@
+{
+  "controlled": {"n_samples": 600, "n_features": 30, "n_informative": 4, "shift": 1.5, "seed": 0},
+  "test_size": 0.3,
+  "split_seed": 42,
+  "n_synthetic": 2000,
+  "synthetic_seed": 7,
+  "n_components": 2,
+  "n_selected_features": 5,
+  "extractor_seed": 0
+}
