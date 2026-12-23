@@ -2,6 +2,8 @@
 
 from copy import deepcopy
 from pathlib import Path
+import subprocess
+import sys
 
 import numpy as np
 import pandas as pd
@@ -61,6 +63,17 @@ def initial_settings(features):
 def read_dataset(path, checksum):
     # The verified checksum is part of the cache key.
     return load_wdbc(path)
+
+
+def ensure_dataset():
+    if not DATA_PATH.exists():
+        with st.spinner("Downloading the verified WDBC dataset..."):
+            try:
+                subprocess.run([sys.executable, str(ROOT / "scripts/setup_data.py")], cwd=ROOT,
+                               check=True, capture_output=True, text=True, timeout=90)
+            except subprocess.CalledProcessError as exc:
+                raise ValueError(exc.stderr.strip() or "Dataset setup failed.") from exc
+    return verify_wdbc(DATA_PATH)
 
 
 def move_to(stage):
@@ -484,8 +497,8 @@ def experiment_page():
     st.title("WDBC Experiment Explorer")
     st.caption("Research and education demonstration")
     try:
-        features, labels = read_dataset(DATA_PATH, verify_wdbc(DATA_PATH))
-    except (OSError, ValueError) as exc:
+        features, labels = read_dataset(DATA_PATH, ensure_dataset())
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
         st.error(f"Unable to load the verified WDBC dataset: {exc}")
         st.code("python scripts/setup_data.py", language="bash")
         st.stop()

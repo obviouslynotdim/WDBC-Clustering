@@ -76,6 +76,15 @@ Classification defaults to the same stratified 80/20 split as notebooks 13–15;
 scaling, PCA and threshold selection are fitted using training data only. The
 learning curve is computed on the training split when requested.
 
+### Deploy on Streamlit Community Cloud
+
+Select this repository, the branch containing the application, and `app.py`
+as the entrypoint. `requirements.txt` installs the project and its application
+dependencies in the cloud environment. On a fresh checkout, the application
+downloads the public WDBC dataset using the existing checksum-verified setup
+script before displaying the experiment pipeline. An internet connection is
+required for this initial download.
+
 ## Layout
 
 - `app.py`: local Streamlit application
