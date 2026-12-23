@@ -41,8 +41,44 @@ This creates `.venv`, installs the package, and downloads and verifies the WDBC 
 .venv/bin/python -m unittest discover -s tests -v    # tests
 ```
 
+## Streamlit application
+
+The local application is a guided experiment pipeline. Choose a learning task
+(clustering, semi-supervised learning or binary classification), select features,
+scaling, PCA, models and evaluation metrics, review the configuration, then run
+the experiment. Compare completed models, inspect plots and predictions, and
+download evaluation results. Results are calculated from the verified dataset
+using the existing project modules. The application is a research demonstration.
+
+On Windows (PowerShell), run these commands from the project folder:
+
+```powershell
+python -m venv .venv                            # first setup only
+.venv\Scripts\python.exe -m pip install -e ".[app]"
+.venv\Scripts\python.exe scripts\setup_data.py
+.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+On macOS or Linux, after running `./scripts/setup.sh`:
+
+```sh
+.venv/bin/python -m pip install -e ".[app]"
+.venv/bin/python -m streamlit run app.py
+```
+
+Open the local URL printed by Streamlit (normally `http://localhost:8501`).
+Use Continue and Back to move through the pipeline, or revisit earlier steps
+using the navigation at the top of the page. Models are fitted only after selecting Run experiment.
+Evaluation always reports overall accuracy and recall for both diagnoses, with
+optional task-specific metrics and per-class correct and incorrect sample counts.
+Clustering matches cluster numbers to diagnoses only for evaluation.
+Classification defaults to the same stratified 80/20 split as notebooks 13–15;
+scaling, PCA and threshold selection are fitted using training data only. The
+learning curve is computed on the training split when requested.
+
 ## Layout
 
+- `app.py`: local Streamlit application
 - `src/ml_project/`: reusable code
 - `notebooks/`: walkthroughs, numbered in pipeline order
 - `configs/`: settings used by the notebooks and tests
