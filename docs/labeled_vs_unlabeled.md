@@ -52,3 +52,35 @@ centroid is 0.74 scaled units from the benign class mean, and the malignant
 centroid is 1.25 away. The two class means are 6.34 apart. K-Means pulls the
 malignant centroid toward the benign group, because malignant samples are
 more spread out and K-Means prefers clusters of similar spread.
+
+## Feature ablation
+
+Notebook 10, section 5. Each removal covers the `mean`, `se` and `worst`
+version of a measurement. Scaling, hyperparameters and seed (42) are unchanged.
+Silhouette is always computed in the full scaled 30-feature space.
+
+| Configuration | Features | Removed | K-Means: Silhouette / ARI / accuracy | Spectral: Silhouette / ARI / accuracy |
+|---|---|---|---|---|
+| Baseline | 30 | none | 0.343 / 0.654 / 0.905 | 0.337 / 0.761 / 0.937 |
+| Size reduction | 24 | perimeter, area | 0.338 / 0.533 / 0.866 | 0.332 / 0.649 / 0.903 |
+| Concavity reduction A | 27 | concavity | 0.345 / **0.712** / **0.923** | 0.331 / **0.792** / **0.946** |
+| Concavity reduction B | 27 | concave points | **0.348** / 0.676 / 0.912 | 0.335 / 0.761 / 0.937 |
+| Combined reduction A | 21 | perimeter, area, concavity | 0.338 / 0.533 / 0.866 | 0.331 / 0.643 / 0.902 |
+| Combined reduction B | 21 | perimeter, area, concave points | 0.339 / 0.512 / 0.859 | 0.333 / 0.637 / 0.900 |
+| PCA | 5 | replaced by 5 components | 0.345 / 0.671 / 0.910 | 0.336 / 0.761 / 0.937 |
+
+- **Size:** radius, perimeter and area correlate at 0.95 or more, but removing
+  perimeter and area makes both algorithms significantly worse (McNemar with
+  Holm adjustment, p ≤ 0.002). The repeated columns probably help by giving
+  size more weight in the distances.
+- **Concavity and concave points** (r = 0.921 for the `mean` versions, 0.772
+  for `se`, 0.855 for `worst`): removing either one does no significant harm,
+  and neither does removing both (43 wrong for K-Means, 32 for spectral). There
+  is no sign that they are complementary for clustering.
+- **Best configuration:** removing concavity gives the highest ARI and accuracy,
+  but the gain is not significant (Holm p = 0.13 and 0.90) and comes from benign
+  samples, not from fewer missed malignant ones.
+- **PCA** matches the baseline with 5 columns and needs no choice of features.
+
+The diagnoses were used to compare the configurations, so the ranking is
+exploratory.

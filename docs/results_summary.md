@@ -30,6 +30,10 @@ are added. Once about 5% of the data is labeled, a linear model does better.
   significantly from the unlabeled rest.
 - Best unsupervised partition: k-NN spectral clustering, ARI 0.761 and
   93.7% matched accuracy. K-Means reaches about 90.5%.
+- Feature ablation: removing perimeter and area significantly hurts both
+  algorithms, although they are nearly copies of radius. Concavity or concave
+  points can be dropped without significant harm, and 5 PCA components match
+  all 30 features.
 - Internal metrics (Silhouette) rank partitions differently from the
   diagnoses do. The geometrically "best" clusters are not the clinically
   meaningful ones.
