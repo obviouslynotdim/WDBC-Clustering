@@ -1,0 +1,20 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2f5d8c"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f7"
+textColor = "#1d2730"
+borderColor = "#d5dbe1"
+showWidgetBorder = true
+baseRadius = "4px"
+font = "'Avenir Next', 'Segoe UI', 'Noto Sans', sans-serif"
+headingFont = "'Avenir Next', 'Segoe UI', 'Noto Sans', sans-serif"
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+headingFontSizes = ["1.75rem", "1.6rem", "1.15rem", "1rem", "1rem", "1rem"]
+chartCategoricalColors = ["#3f73a8", "#c2416b", "#6b7783", "#b58a2c"]
+
+[theme.sidebar]
+backgroundColor = "#f3f5f7"

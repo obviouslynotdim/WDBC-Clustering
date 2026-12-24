@@ -68,7 +68,7 @@ On macOS or Linux, after running `./scripts/setup.sh`:
 
 Open the local URL printed by Streamlit (normally `http://localhost:8501`).
 Use Continue and Back to move through the pipeline, or revisit earlier steps
-using the navigation at the top of the page. Models are fitted only after selecting Run experiment.
+using the steps in the sidebar. Models are fitted only after selecting Run experiment.
 Evaluation always reports overall accuracy and recall for both diagnoses, with
 optional task-specific metrics and per-class correct and incorrect sample counts.
 Clustering matches cluster numbers to diagnoses only for evaluation.
