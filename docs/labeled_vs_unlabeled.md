@@ -26,18 +26,20 @@ tumours, all of them malignant) differs on 25 of 30 features, with a mean
 
 **Unsupervised clusters match the diagnoses fairly well.** With two clusters:
 
-| Representation | K-Means | Gaussian mixture | Spectral (k-NN) |
-|---|---|---|---|
-| scaled (30) | ARI 0.654 / acc 0.905 | **0.774 / 0.940** | 0.761 / 0.937 |
-| PCA (5) | 0.671 / 0.910 | 0.462 / 0.840 | 0.761 / 0.937 |
-| PCA (2) | 0.659 / 0.907 | 0.655 / 0.905 | 0.649 / 0.903 |
+| Representation | K-Means | Spectral (k-NN) |
+|---|---|---|
+| scaled (30) | ARI 0.654 / acc 0.905 | **0.761 / 0.937** |
+| PCA (5) | 0.671 / 0.910 | **0.761 / 0.937** |
+| PCA (2) | 0.659 / 0.907 | 0.649 / 0.903 |
 
-The full-covariance Gaussian mixture and the k-NN spectral method do best
-because they can follow elongated, non-spherical class shapes. K-Means is
-stable across representations at about 90%. Internal metrics do not rank the
-methods the way the diagnoses do: K-Means has the best Silhouette (0.343)
-but not the best ARI. A good geometric partition is therefore not necessarily
-the clinically meaningful one, which is why both kinds of metric are reported.
+The k-NN spectral method does best on the full features and on five
+components, because it groups samples through their nearest neighbours and can
+follow non-spherical class shapes. On two components it loses that advantage.
+K-Means is stable across representations at about 90%. Internal metrics do not
+rank the methods the way the diagnoses do: on the full features K-Means has a
+slightly higher Silhouette (0.343 vs. 0.337) but a lower ARI. A good geometric
+partition is therefore not necessarily the clinically meaningful one, which is
+why both kinds of metric are reported.
 
 **The clusters fit labeled and unlabeled samples equally well.** K-Means
 matched accuracy is 0.912 on the labeled part and 0.904 on the unlabeled

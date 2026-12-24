@@ -96,7 +96,7 @@ def show_chart(figure, container=st, **kwargs):
 def initial_settings(features):
     return {"task": "Clustering", "panel": "All 30 features", "features": list(features.feature_names),
             "samples": len(features.sample_ids), "subset_seed": 42, "scaling": "zscore", "components": 0,
-            "models": ["Gaussian mixture", "K-Means"], "seed": 42, "test_size": 0.2, "labeled_fraction": 0.05,
+            "models": list(MODELS["Clustering"]), "seed": 42, "test_size": 0.2, "labeled_fraction": 0.05,
             "metrics": list(METRICS["Clustering"]), "recall_threshold": False}
 
 

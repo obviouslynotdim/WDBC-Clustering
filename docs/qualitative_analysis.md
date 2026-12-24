@@ -19,14 +19,14 @@ Figures are written to `results/qualitative/`.
 **Cluster shape.** Benign samples form a compact group. Malignant samples
 spread out in a long tail along PC 1 (44% of the variance). K-Means (54
 disagreements) cuts with a straight boundary and pushes it into the
-spread-out malignant group. A full-covariance Gaussian mixture (34
-disagreements) fits a tight benign and a wide malignant component. In t-SNE,
-the disagreements sit where the classes touch: they are borderline cases, not
-outliers.
+spread-out malignant group. Spectral clustering (36
+disagreements) links nearest neighbours, so its boundary can bend around the
+benign group. In t-SNE, the disagreements sit where the classes touch: they
+are borderline cases, not outliers.
 
 **Feature patterns.** Each cluster's mean profile closely follows the class it
-mostly holds (profile correlation 0.94 for K-Means, 0.97 for the Gaussian
-mixture). The clusters therefore really are a "benign-like" and a
+mostly holds (profile correlation 0.94 for K-Means, 0.98 for spectral
+clustering). The clusters therefore really are a "benign-like" and a
 "malignant-like" group.
 
 **Class differences (Cohen's d).**

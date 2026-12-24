@@ -28,8 +28,8 @@ are added. Once about 5% of the data is labeled, a linear model does better.
 
 - A random stratified labeled subset is representative: no feature differs
   significantly from the unlabeled rest.
-- Best unsupervised partition: a full-covariance Gaussian mixture, ARI 0.774
-  and 94.0% matched accuracy. K-Means reaches about 90.5%.
+- Best unsupervised partition: k-NN spectral clustering, ARI 0.761 and
+  93.7% matched accuracy. K-Means reaches about 90.5%.
 - Internal metrics (Silhouette) rank partitions differently from the
   diagnoses do. The geometrically "best" clusters are not the clinically
   meaningful ones.

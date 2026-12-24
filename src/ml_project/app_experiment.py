@@ -7,7 +7,6 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import SpectralClustering
 from sklearn.decomposition import PCA
-from sklearn.mixture import GaussianMixture
 from sklearn.model_selection import StratifiedKFold, learning_curve
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
@@ -33,7 +32,7 @@ KMEANS = json.loads((ROOT / "configs/kmeans_baseline.json").read_text())["kmeans
 SEMI = json.loads((ROOT / "configs/semi_supervised.json").read_text())
 
 MODELS = {
-    "Clustering": {"Gaussian mixture": "gmm", "K-Means": "kmeans", "Spectral (k-NN)": "spectral"},
+    "Clustering": {"K-Means": "kmeans", "Spectral (k-NN)": "spectral"},
     "Semi-supervised learning": {"Cluster-then-label (2 clusters)": "ctl", "Label Spreading": "spreading",
                                  "Self-Training": "self_training", "Labeled-only Logistic Regression": "labeled_only"},
     "Binary classification": {"Logistic Regression": "logistic_regression", "SVM (RBF)": "svm_rbf",
@@ -68,8 +67,6 @@ def make_classifier(name, settings):
 def cluster(name, representation, settings):
     x = representation.X
     seed = settings["seed"]
-    if name == "gmm":
-        return GaussianMixture(2, covariance_type="full", n_init=5, random_state=seed).fit_predict(x)
     if name == "kmeans":
         result = solve_kmeans(representation, config=KMeansConfig(**{**KMEANS, "random_state": seed}))
         if not result.valid:
