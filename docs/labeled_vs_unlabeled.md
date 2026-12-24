@@ -26,11 +26,11 @@ tumours, all of them malignant) differs on 25 of 30 features, with a mean
 
 **Unsupervised clusters match the diagnoses fairly well.** With two clusters:
 
-| Representation | K-Means | Ward | Gaussian mixture | Spectral (k-NN) |
-|---|---|---|---|---|
-| scaled (30) | ARI 0.654 / acc 0.905 | 0.575 / 0.880 | **0.774 / 0.940** | 0.761 / 0.937 |
-| PCA (5) | 0.671 / 0.910 | 0.538 / 0.868 | 0.462 / 0.840 | 0.761 / 0.937 |
-| PCA (2) | 0.659 / 0.907 | 0.659 / 0.907 | 0.655 / 0.905 | 0.649 / 0.903 |
+| Representation | K-Means | Gaussian mixture | Spectral (k-NN) |
+|---|---|---|---|
+| scaled (30) | ARI 0.654 / acc 0.905 | **0.774 / 0.940** | 0.761 / 0.937 |
+| PCA (5) | 0.671 / 0.910 | 0.462 / 0.840 | 0.761 / 0.937 |
+| PCA (2) | 0.659 / 0.907 | 0.655 / 0.905 | 0.649 / 0.903 |
 
 The full-covariance Gaussian mixture and the k-NN spectral method do best
 because they can follow elongated, non-spherical class shapes. K-Means is

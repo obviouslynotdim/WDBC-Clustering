@@ -5,7 +5,7 @@ import json
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
-from sklearn.cluster import AgglomerativeClustering, SpectralClustering
+from sklearn.cluster import SpectralClustering
 from sklearn.decomposition import PCA
 from sklearn.mixture import GaussianMixture
 from sklearn.model_selection import StratifiedKFold, learning_curve
@@ -33,8 +33,7 @@ KMEANS = json.loads((ROOT / "configs/kmeans_baseline.json").read_text())["kmeans
 SEMI = json.loads((ROOT / "configs/semi_supervised.json").read_text())
 
 MODELS = {
-    "Clustering": {"Gaussian mixture": "gmm", "K-Means": "kmeans", "Spectral (k-NN)": "spectral",
-                   "Agglomerative (Ward)": "ward"},
+    "Clustering": {"Gaussian mixture": "gmm", "K-Means": "kmeans", "Spectral (k-NN)": "spectral"},
     "Semi-supervised learning": {"Cluster-then-label (2 clusters)": "ctl", "Label Spreading": "spreading",
                                  "Self-Training": "self_training", "Labeled-only Logistic Regression": "labeled_only"},
     "Binary classification": {"Logistic Regression": "logistic_regression", "SVM (RBF)": "svm_rbf",
@@ -76,9 +75,7 @@ def cluster(name, representation, settings):
         if not result.valid:
             raise RuntimeError(result.reason)
         return np.asarray(result.labels)
-    if name == "spectral":
-        return SpectralClustering(2, affinity="nearest_neighbors", n_neighbors=10, random_state=seed).fit_predict(x)
-    return AgglomerativeClustering(2, linkage="ward").fit_predict(x)
+    return SpectralClustering(2, affinity="nearest_neighbors", n_neighbors=10, random_state=seed).fit_predict(x)
 
 
 def semi_supervised_predict(name, x, partial):
